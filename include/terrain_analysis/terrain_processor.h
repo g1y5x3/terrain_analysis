@@ -38,6 +38,7 @@ private:
   // std::string scan_topic_;
   // std::string terrain_topic_;
   double map_leaf_size_;
+  double publish_leaf_size_;
 
   // PMF Parameters
   bool use_pmf_; 
@@ -54,8 +55,9 @@ private:
   double operator_fov_deg_;
 
   // Publisher
-  rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr pub_global_map_; // For visual/debug/NDT
-  rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr pub_terrain_cloud_; // For far_planner
+  rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr pub_global_map_;     // Full resolution for NDT localization
+  rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr pub_global_map_viz_; // Coarse resolution for remote RVIZ
+  rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr pub_terrain_cloud_;  // For far_planner
 
   // Subscriber
   rclcpp::Subscription<sensor_msgs::msg::PointCloud2>::SharedPtr sub_scan_;
